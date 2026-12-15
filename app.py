@@ -3,7 +3,7 @@ import streamlit as st  # Streamlit turns Python into a web page
 
 # bring in the code from our other files
 import storage                                   # saving (Hassan Sani)
-from api_client import CountryAPIClient          # getting data (Ahmed)
+from api_client import CountryAPIClient, CountryAPIError  # getting data (Ahmed)
 from checklist import make_checklist             # checklist (Solomon)
 from comparator import CountryComparator         # comparing (Victor)
 from country import Country                      # neat details (Victor)
@@ -79,7 +79,7 @@ with search_tab:
                     storage.save("Guides", f"{country.name} ({purpose})", st.session_state[guide_key])
                     st.success("Saved")
         # show our friendly error message in a red box
-        except (ValueError, ConnectionError) as error:
+        except (ValueError, ConnectionError, CountryAPIError) as error:
             st.error(str(error))
 
 # ---------- TAB 2: COMPARE ----------
@@ -107,7 +107,7 @@ with compare_tab:
                 st.write(f"Time now: {first.name} {local_time(zone1)}, {second.name} {local_time(zone2)}")
             else:
                 st.info("Time difference not available.")
-        except (ValueError, ConnectionError) as error:
+        except (ValueError, ConnectionError, CountryAPIError) as error:
             st.error(str(error))
 
 # ---------- TAB 3: SAVED ----------
