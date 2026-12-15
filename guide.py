@@ -27,18 +27,4 @@ class RelocationGuide:
         except Exception:
             raise ConnectionError("AI Guide not available check Gemini API key")
 
-####For Self Testing
-
-# if __name__ == "__main__":
-#     #try:
-#         class FakeCountry:
-#             name = "Canada"
-#
-#             def details(self):
-#                 return {"Capital": "Ottawa"}
-#         key = input()  #"Paste your Gemini key: " type the key, never save it in the code
-#         print(RelocationGuide(key).create(FakeCountry(), "Relocation"))
-#     #except Exception as e:
-#            # print(f"{e}")
-#
 
