@@ -27,4 +27,3 @@ class RelocationGuide:
         except Exception:
             raise ConnectionError("AI Guide not available check Gemini API key")
 
-
