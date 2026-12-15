@@ -58,14 +58,3 @@ class CountryAPIClient:
         except(KeyError, TypeError, ValueError) as e:
             raise APIRequestError(f"Unexpected API response format {e}") from e
 
-
-#### Testing File#####
-if __name__ == "__main__":
-
-    try:
-        client = CountryAPIClient("rc_live_demo")
-        country = client.get_country("")['names']['common']
-        print(country)
-    except CountryAPIError as e:
-        print(f"Something went wrong: {e}")
-
