@@ -26,4 +26,3 @@ class RelocationGuide:
             return response.text
         except Exception:
             raise ConnectionError("AI Guide not available check Gemini API key")
-
