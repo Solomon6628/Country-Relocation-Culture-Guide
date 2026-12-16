@@ -1,4 +1,3 @@
-git checkout main && cat << 'EOF' > README.md
 # Country Relocation & Culture Guide
 
 A Python and Streamlit web application built by **Group 4** to help users explore countries, compare relocation options, check local timezones, and prepare for international moves with an interactive relocation checklist and cultural guide.
@@ -53,7 +52,7 @@ Country-Relocation-Culture-Guide/
    cd Country-Relocation-Culture-Guide
 
 2. **Install the required packages:**
-   pip install -r requirements.txt
+   python3 -m pip install -r requirements.txt
 
 3. **Add your API keys:**
    Create a file named `.streamlit/secrets.toml` inside the project folder and paste your keys:
@@ -61,5 +60,6 @@ Country-Relocation-Culture-Guide/
    GEMINI_KEY = "your-google-gemini-api-key"
 
 4. **Start the app:**
-   streamlit run app.py
+   python3 streamlit run app.py
+   
    Your browser will open automatically at http://localhost:8501.
