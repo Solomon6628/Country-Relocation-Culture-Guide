@@ -1,6 +1,7 @@
 #IMPORTS
 import requests
 #
+
 URL = "https://api.restcountries.com/countries/v5"
 
 ###CUSTOM EXCEPTIONS###
@@ -20,13 +21,33 @@ class APIRequestError(CountryAPIError):
 
 
 class CountryAPIClient:
+
+    ALIASES = {
+        "UK": "GB",
+        "USA": "US",
+        "UAE": "AE",
+        "GREAT BRITAIN": "GB",
+        "ENGLAND": "GB",
+        "U.S.A": "US",
+        "U.S": "US",
+        "AMERICA": "US",
+        "UAE": "AE",
+        "U.A.E": "AE",
+        "DRC": "CD",
+        "CAR": "CF",
+        "RSA": "ZA",
+        "KSA": "SA",
+    }
+
     def __init__(self, api_key):
         self.api_key = api_key
 
-
-
     def get_country(self,name):
         name= name.strip()
+
+        if name.upper() in self.ALIASES:
+            name = self.ALIASES[name.upper()]
+
         if len(name) == 2 and name.isalpha():
             field="codes.alpha_2"
         elif len(name) == 3 and name.isalpha():
@@ -34,6 +55,7 @@ class CountryAPIClient:
         else:
             field="names.common"
         headers = {"Authorization": f"Bearer {self.api_key}"}
+
         try:
             # send the request to the website
             response = requests.get(f"{URL}/{field}/{name}",headers=headers, timeout=10,)
