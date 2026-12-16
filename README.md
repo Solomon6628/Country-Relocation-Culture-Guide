@@ -60,6 +60,6 @@ Country-Relocation-Culture-Guide/
    GEMINI_KEY = "your-google-gemini-api-key"
 
 4. **Start the app:**
-   python3 streamlit run app.py
+   python3 -m streamlit run app.py
    
    Your browser will open automatically at http://localhost:8501.
